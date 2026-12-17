@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Test de migration des artefacts CEL</title>
+<h1>Migration des artefacts CEL</h1>
+<p id="resultat">Tests en cours…</p>
+<main>
+<div data-e-id="parent">
+  <div data-e-id="exemple">
+    Lire entre les lignes
+    <span class="artefact-v2CelMed"> (<a class="artefact-link-v2CelMed" title="Lire entre les lignes (document Google Docs, nouvel onglet)" href="docs" target="_blank" rel="noopener">version&nbsp;Google Workspace</a><span>, </span><a class="artefact-link-v2CelMed" title="Lire entre les lignes (document Word en ligne, nouvel onglet)" href="word" target="_blank" rel="noopener">version&nbsp;Microsoft 365</a>)</span>.
+    <a href="autre">Version O365</a>
+  </div>
+</div>
+<div data-e-id="ancien">
+  <span class="autre artefact-v2CelMed"> (<a class="artefact-link-v2CelMed lien" title="Mon document Google Docs (document Google Sheets, nouvel onglet)" href="sheets"><span>VERSION G Suite</span><img class="icone artefact-img-v2CelMed" src="tableur.png" alt=""></a>&NoBreak;<span>, </span><a class="artefact-link-v2CelMed" title="Calcul (document Excel en ligne, nouvel onglet)" href="excel">version&nbsp;O365<img class="artefact-img-v2CelMed" src="excel.png" alt=""></a>)</span>&NoBreak;
+</div>
+<div data-e-id="pdf">
+  <span class="artefact-v2CelMed"> (<a class="artefact-link-v2CelMed" title="Fiche (document PDF, nouvel onglet)" href="pdf">document PDF</a>)</span>
+</div>
+<div data-e-id="autres">
+  <span class="artefact-v2CelMed"> (<a class="artefact-link-v2CelMed" title="Démo (document Google Slides, nouvel onglet)" href="slides">version G Suite</a>, <a class="artefact-link-v2CelMed" title="Démo (document Powerpoint en ligne, nouvel onglet)" rel="noreferrer" href="ppt">version O365</a>)</span>
+  <span class="artefact-v2CelMed"> (<a class="artefact-link-v2CelMed" title="Budget (document Google&nbsp;Sheets, nouvel onglet)" href="budget">version Google Workspace</a><span>, </span><a class="artefact-link-v2CelMed" title="Budget (document Excel en ligne, nouvel onglet)" href="calcul">version Microsoft 365</a>)</span>
+</div>
+<div data-e-id="inconnu">
+  <span class="artefact-v2CelMed"> (<a class="artefact-link-v2CelMed" href="connu">version G Suite</a><span>, </span><a class="artefact-link-v2CelMed" href="inconnu">Autre format</a>)</span>
+</div>
+<div data-id="hors-zone">
+  <span class="artefact-v2CelMed"> (<a class="artefact-link-v2CelMed" title="Test (document Google Docs, nouvel onglet)" href="test">version G Suite</a>)</span>
+</div>
+</main>
+<script>
+  const contenu = document.querySelector("main");
+  const inconnu = document.querySelector('[data-e-id="inconnu"]').outerHTML;
+  const exemple = document.querySelector('[data-e-id="exemple"]');
+  const renduFinal = exemple.innerHTML;
+  exemple.innerHTML = renduFinal.replaceAll("Lire entre les lignes", "Titre provisoire");
+</script>
+<script src="artefacts-v3.user.js"></script>
+<script>
+  const resultat = document.querySelector("#resultat");
+  const attendre = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  function verifier(condition, message) {
+    if (!condition) {
+      resultat.textContent = "Échec — " + message;
+      throw new Error(message);
+    }
+  }
+  window.addEventListener("load", async () => {
+    const provisoire = contenu.innerHTML;
+    await attendre(1400);
+    verifier(contenu.innerHTML === provisoire, "Aucune modification du rendu provisoire");
+    exemple.innerHTML = renduFinal;
+    const rendu = contenu.innerHTML;
+    await attendre(1500);
+    verifier(contenu.innerHTML === rendu, "Délai relancé après remplacement des liens");
+    await attendre(1400);
+    verifierConversion();
+
+    const premierPassage = contenu.innerHTML;
+    const tardive = document.createElement("div");
+    tardive.innerHTML = renduFinal;
+    document.body.append(tardive);
+    await attendre(100);
+    tardive.dataset.eId = "tardive";
+    await attendre(2900);
+    verifier(tardive.querySelector(".artefact-v3CelMed"), "Zone activée tardivement");
+    verifier(premierPassage === contenu.innerHTML, "Second passage sans doublon");
+    resultat.textContent = "Tests réussis";
+  });
+
+  function verifierConversion() {
+    verifier(document.querySelector('[data-e-id="inconnu"]').outerHTML === inconnu, "Bloc partiellement reconnu");
+    const bloc = exemple.querySelector(".artefact-v3CelMed");
+    verifier(bloc && bloc.textContent === " (Google\u2060, Microsoft)", "Parenthèses et séparateur");
+    verifier(bloc.nextSibling.textContent.startsWith("\u2060"), "NoBreak final");
+    for (const [href, texte, fichier] of [["docs", "Google", "document"], ["word", "Microsoft", "word"]]) {
+      const lien = bloc.querySelector(`a.artefact-link-v3CelMed[href="${href}"]`);
+      verifier(lien?.title === `Lire entre les lignes (version ${texte}, nouvel onglet)`, "Infobulle " + texte);
+      verifier(lien.target === "_blank" && lien.rel === "noopener", "Attributs " + texte);
+      verifier(lien.childNodes.length === 2 && lien.firstChild.matches("span") && lien.firstChild.textContent === texte, "Libellé " + texte);
+      verifier(lien.lastChild.matches(`img.artefact-img-v3CelMed[src="../img/file-${fichier}-box.png"][alt=""]`), "Icône " + texte);
+    }
+    verifier(getComputedStyle(exemple).outlineColor === "rgb(255, 0, 0)" && getComputedStyle(exemple).outlineStyle === "solid", "Encadré rouge");
+    verifier(getComputedStyle(exemple.parentElement).outlineStyle === "none", "Zone parente");
+    verifier(exemple.querySelector('[href="autre"]').textContent === "Version O365", "Lien ordinaire");
+    const ancien = document.querySelector(".autre.artefact-v3CelMed");
+    verifier(ancien?.textContent === " (Google\u2060, Microsoft)", "Libellés V2");
+    verifier(ancien.querySelector(".lien").title === "Mon document Google Docs (version Google, nouvel onglet)", "Titre du document");
+    verifier(ancien.querySelector('[href="excel"]').title === "Calcul (version Microsoft, nouvel onglet)", "Infobulle Excel");
+    verifier(ancien.querySelectorAll("img").length === 2 && ancien.querySelector('.icone.artefact-img-v3CelMed[src="tableur.png"]'), "Images existantes");
+    const pdf = document.querySelector('a[href="pdf"]');
+    verifier(pdf.title === "Fiche (document PDF, nouvel onglet)" && pdf.textContent === "document PDF" && pdf.querySelector(".artefact-img-v3CelMed"), "PDF");
+    for (const [href, nom] of Object.entries({ slides: "slide", ppt: "powerpoint", budget: "sheet", calcul: "excel", pdf: "pdf" })) {
+      const lien = document.querySelector('a[href="' + href + '"]');
+      verifier(lien.querySelector("img")?.getAttribute("src") === "../img/file-" + nom + "-box.png", "Image " + nom);
+    }
+    verifier(document.querySelector('[href="slides"]').title === "Démo (version Google, nouvel onglet)", "Infobulle Slides");
+    const ppt = document.querySelector('[href="ppt"]');
+    verifier(ppt.previousElementSibling.outerHTML === "<span>, </span>" && ppt.previousElementSibling.previousSibling.data === "\u2060", "Séparateur V3");
+    verifier(ppt.title === "Démo (version Microsoft, nouvel onglet)" && ppt.relList.contains("noreferrer") && ppt.relList.contains("noopener"), "PowerPoint");
+    verifier(document.querySelector("[data-id] .artefact-v2CelMed")?.textContent === " (version G Suite)", "Hors zone");
+  }
+</script>
+</html>

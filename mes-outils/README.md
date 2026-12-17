@@ -92,6 +92,8 @@ pause est conservée. Un outil local et un outil HTTPS avec la même identité n
 remplacent pas implicitement : désinstaller l’ancienne source avant de changer de
 mode. Les outils HTTPS gardent leur mécanisme de versions croissantes approuvées.
 
+Pour les nouveaux cours Handlebars, consulter [Composants CEL v2](../scripts/d2l-v2/README.md). Mettre en pause le prototype avant d’importer la v2.
+
 Le [prototype Composants CEL](../scripts/d2l/composants/README.md) déclare
 `@inject-into page` et s’importe maintenant directement depuis le disque.
 

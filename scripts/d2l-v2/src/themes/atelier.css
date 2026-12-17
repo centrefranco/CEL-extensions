@@ -1,0 +1,68 @@
+body {
+  background: var(--color-off-white);
+  font: 1rem/1.5 system-ui, sans-serif;
+  --stroke: .125rem solid var(--ink);
+  --cel-prefix: "✦  ";
+}
+body [data-component]:where(:not([data-component="nbsp"])) {
+  background: var(--color-accent-2);
+  border: var(--stroke);
+  border-radius: .75rem;
+}
+body [data-component]:where(:not(span)) {
+  padding: clamp(.4rem, 1.2vw, .85rem);
+  box-shadow: .25rem .25rem var(--ink);
+  margin-inline-end: .25rem;
+}
+body [data-slot] [data-component]:where(:not([data-component="nbsp"])) {background: var(--color-secondary-light)}
+body [data-slot] [data-component]:where(:nth-child(even):not([data-component="nbsp"])) {background: var(--color-accent-5)}
+body [data-component]::before {
+  font-size: .95rem;
+  font-weight: 800;
+}
+body [data-slot] {
+  background: var(--paper);
+  border: var(--stroke);
+  border-radius: .5rem;
+}
+body [data-slot]::before {
+  border: .08rem solid;
+  border-radius: 2rem;
+  background: var(--color-accent-3);
+  padding: .15rem .6rem;
+  font-size: .75rem;
+  font-weight: 750;
+}
+body.mce-content-body [data-component] [data-slot]:is(:hover,:focus) {outline-offset: .1rem}
+
+/* Un seul contour par ligne, avec un peu d’air entre les champs et le cadre. */
+body span[data-component]:not([data-component="nbsp"]) {
+  line-height: 2.7;
+  --gutter: clamp(.18rem, .45vw, .35rem);
+  margin-inline: clamp(.125rem, .35vw, .3rem);
+  padding: .32rem var(--gutter);
+  border-radius: .6rem;
+
+  &, & > span[data-slot] {
+    display: inline;
+    box-decoration-break: clone;
+  }
+  & > span[data-slot] {
+    margin: 0;
+    padding: .1rem var(--gutter);
+    border: none;
+    border-radius: .35rem;
+  }
+  &::before, & > span[data-slot]::before {
+    max-inline-size: calc(100% - 2.5rem);
+    font-size: .8125rem;
+    line-height: 1.35;
+    vertical-align: baseline;
+    padding: .05rem .35rem;
+  }
+  &::before {margin-inline-end: .1rem}
+  & > span[data-slot]::before {
+    margin-inline-end: .4rem;
+    border-radius: 2rem;
+  }
+}

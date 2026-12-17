@@ -1,0 +1,78 @@
+/* Conserver les libellés, les flottants de grille et les tableaux du cours.
+   Les étiquettes en flux normal peuvent occuper plusieurs lignes. */
+body {
+  --ink: var(--color-black);
+  --paper: var(--color-white);
+  --focus: var(--color-black);
+  color: var(--ink);
+  background: var(--paper);
+}
+body [data-component]:where(:not([data-component="nbsp"])), body [data-slot] {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  overflow-wrap: anywhere;
+}
+body [data-component]:where(:not(span)) {
+  display: block;
+  margin-block: 1rem;
+  padding: 0;
+}
+body [data-slot]:where(:not(span[data-component] > span)) {
+  display: block;
+  margin-block: .5rem 0;
+  padding: .6rem;
+}
+body :is([data-component], [data-slot])::before {
+  display: block;
+  position: static;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--ink);
+  font: 650 .8125rem/1.4 system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  user-select: none;
+}
+body [data-component]:where(:not([data-component="nbsp"]))::before {
+  content: var(--cel-prefix, "") var(--cel-editor-component-name, attr(data-component));
+}
+body [data-component="mediaimage"]::before {
+  content: var(--cel-prefix, "") var(--cel-editor-component-name, attr(data-component))
+    " — média à " var(--cel-editor-media-position, "gauche") " — largeur " var(--cel-editor-media-size, "1/3");
+}
+body [data-component="nbsp"]::before {content: none}
+body [data-slot]::before {
+  content: "✎  " var(--cel-editor-slot-name, attr(data-slot));
+  margin-bottom: .35rem;
+}
+body [data-slot] > :where(p,h1,h2,h3,h4,ul,ol):first-child {margin-block-start: 0}
+body [data-slot] > :where(p,h1,h2,h3,h4,ul,ol):last-child {margin-block-end: 0}
+body.mce-content-body [data-component] [data-slot]:hover {
+  outline: .0625rem solid var(--focus);
+  outline-offset: -.0625rem;
+}
+body.mce-content-body [data-component] [data-slot]:focus {
+  outline: .125rem solid var(--focus);
+  outline-offset: -.125rem;
+}
+body span[data-component]:not([data-component="nbsp"])::before,
+body span[data-component] > span[data-slot]::before {
+  display: inline-block;
+  margin-block: 0;
+  margin-inline-start: 0;
+  font-size: .75rem;
+}
+@media (width < 36rem) {
+  body [data-component="grid"] > [data-slot] {
+    float: none;
+    width: auto !important;
+    margin-inline: 0;
+  }
+}

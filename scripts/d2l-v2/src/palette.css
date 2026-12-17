@@ -1,0 +1,13 @@
+/* Palette statique de src/components/tailwind.css, isolée du thème D2L. */
+:host, body {
+  --color-primary-xlight: #c9f6f7;
+  --color-primary-light: #a0d2db;
+  --color-black: #000000;
+  --color-secondary-light: #ffc999;
+  --color-accent-5: #ed8577;
+  --color-accent-2: #89d8ea;
+  --color-accent-3: #98e898;
+  --color-accent-4: #efd489;
+  --color-white: #ffffff;
+  --color-off-white: #ededed;
+}

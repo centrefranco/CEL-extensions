@@ -1,0 +1,36 @@
+body {
+  --ink: var(--color-off-white);
+  --paper: var(--color-black);
+  --focus: var(--color-secondary-light);
+  font: 1rem/1.6 system-ui, sans-serif;
+  color-scheme: dark;
+}
+body [data-component]:where(:not([data-component="nbsp"])) {
+  background: var(--paper);
+  border: .0625rem solid var(--color-primary-light);
+  border-radius: 1rem;
+}
+body [data-component]:where(:not(span)) {padding: clamp(.5rem, 1.6vw, 1rem)}
+body [data-component]::before {
+  color: var(--paper);
+  background: var(--color-accent-2);
+  padding: .2rem .8rem;
+  border-radius: 2rem;
+  font-weight: 750;
+}
+body [data-slot] {
+  border-radius: .65rem;
+  background: color-mix(in srgb, var(--color-accent-2) 24%, var(--paper));
+}
+body [data-slot]::before {
+  color: var(--color-primary-xlight);
+  letter-spacing: .035em;
+}
+body [data-slot]:focus::before {color: var(--focus)}
+body [data-slot] > :is(h1,h2,h3,h4,h5,h6) {color: var(--color-white)}
+body :is(.d2l-element, .d2l-practice, table) {
+  color-scheme: light;
+  color: var(--color-black);
+  background: var(--color-white);
+}
+body a:not(:is(.d2l-element, .d2l-practice, table) a) {color: var(--color-accent-2)}

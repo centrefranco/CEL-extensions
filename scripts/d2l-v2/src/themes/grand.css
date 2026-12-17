@@ -1,0 +1,48 @@
+body {
+  --lecture: 1.5rem;
+  --etiquette: 1.25rem;
+  letter-spacing: .025em;
+  word-spacing: .08em;
+}
+body [data-component]:not([data-component="nbsp"]) {
+  border: .15rem solid var(--ink);
+  border-radius: .5rem;
+}
+body [data-component]::before {
+  background: var(--ink);
+  color: var(--paper);
+}
+body [data-slot]::before {background: var(--color-accent-4)}
+body [data-slot] {border-inline-start: .25rem solid var(--ink)}
+body [data-slot] > :is(p, ul, ol, blockquote) {
+  text-align: start;
+}
+/* Le cadre suit les retours à la ligne de la phrase. */
+body span[data-component]:not([data-component="nbsp"]) {
+  margin-inline: .125rem;
+  padding: .18rem .3rem;
+  background: var(--color-off-white) !important;
+  line-height: 2 !important;
+
+  &, & > span[data-slot] {
+    display: inline;
+    box-decoration-break: clone;
+  }
+  & > span[data-slot] {
+    background: inherit !important;
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+  &::before, & > span[data-slot]::before {
+    max-inline-size: calc(100% - 2rem);
+    margin-inline-end: .35rem;
+    padding: 0 .3rem;
+    border-radius: .2rem;
+  }
+}
+body [data-component="grid"] > [data-slot] {
+  float: none;
+  width: auto !important;
+  margin-inline: 0;
+}

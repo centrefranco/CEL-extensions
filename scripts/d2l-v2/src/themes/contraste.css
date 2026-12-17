@@ -1,0 +1,29 @@
+body {
+  --ink: var(--color-white);
+  --paper: var(--color-black);
+  --focus: var(--color-accent-4);
+  --lecture: 1.25rem;
+  --etiquette: 1.125rem;
+  color-scheme: dark;
+}
+body [data-component]:where(:not([data-component="nbsp"])) {
+  border: .2rem solid var(--focus);
+  background: var(--paper);
+  color: var(--ink);
+}
+body [data-component]::before {
+  background: var(--focus);
+  color: var(--paper);
+}
+body [data-slot] {
+  border: .125rem dashed var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+body [data-slot]::before {
+  background: var(--ink);
+  color: var(--paper);
+}
+body [data-slot] a, body [data-slot] a * {color: var(--focus) !important}
+body [data-slot] :is(.d2l-element,.d2l-practice) {background: var(--paper); color: var(--ink)}
+body [data-slot] :focus-visible {outline: .2rem solid var(--focus)}

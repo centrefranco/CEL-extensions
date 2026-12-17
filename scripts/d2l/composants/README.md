@@ -1,5 +1,7 @@
 # Composants CEL — catalogue du cours
 
+La [v2 pour les cours Handlebars](../../d2l-v2/README.md) ajoute les actions contextuelles, les fichiers partagés et le plein écran. Mettre cette version en pause avant d’activer la v2.
+
 Outil pour le WYSIWYG de `https://cforp.desire2learn.com/` :
 
 - barre compacte **Ajouter · Options** juste au-dessus de l’unique éditeur de la page Handlebars;

@@ -1,0 +1,32 @@
+body {
+  background: var(--color-off-white);
+  font: 1rem/1.55 system-ui, sans-serif;
+  --rail: clamp(1rem, 3vw, 1.75rem);
+}
+body [data-component]:where(:not(span)) {
+  background: linear-gradient(var(--ink),var(--ink)) .44rem 1rem / .125rem calc(100% - 1rem) no-repeat;
+  padding-inline-start: var(--rail);
+}
+body [data-component]:where(:not(span))::before {
+  background: radial-gradient(circle at .5rem .8rem, var(--color-accent-3) .32rem, var(--ink) .34rem .48rem, transparent .5rem);
+  margin-inline-start: calc(-1 * var(--rail));
+  padding-inline-start: calc(var(--rail) + .35rem);
+  font: 750 1.125rem/1.45 system-ui, sans-serif;
+}
+body [data-slot]:where(:not(span[data-component] > span)) {
+  background: var(--paper);
+  border-radius: 0 1rem 1rem 1rem;
+  border-inline-start: .25rem solid var(--color-accent-3);
+  padding: clamp(.5rem, 1.5vw, 1rem);
+}
+body [data-slot] [data-slot] {background: var(--color-off-white)}
+body [data-slot]::before {
+  content: var(--cel-editor-slot-name, attr(data-slot));
+  background: linear-gradient(transparent 72%, var(--color-accent-3) 72%);
+  padding-inline: .15rem;
+  font-weight: 750;
+  font-size: .925rem;
+}
+body [data-slot]:focus::before, body span[data-component]:not([data-component="nbsp"])::before {
+  background: var(--color-accent-3);
+}

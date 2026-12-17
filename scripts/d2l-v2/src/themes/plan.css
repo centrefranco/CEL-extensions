@@ -1,0 +1,45 @@
+body {
+  background: radial-gradient(var(--color-primary-light) .055rem, transparent .065rem) 0 0 / .85rem .85rem var(--paper);
+  font: .9375rem/1.5 system-ui, sans-serif;
+}
+body [data-component]:where(:not([data-component="nbsp"])) {
+  border: .0625rem solid var(--ink);
+  background: var(--paper);
+}
+body [data-component]:where(:not(span)) {
+  border-inline-start-width: .25rem;
+  padding: 0 .5rem .5rem;
+  margin-block: .75rem;
+}
+body :is([data-component], [data-slot])::before {
+  font: bold .75rem/1.4 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: .055em;
+}
+body [data-component]::before {
+  color: var(--paper);
+  background: var(--ink);
+  padding: .25rem .6rem;
+  margin-inline-start: -.5rem;
+}
+body [data-slot] {
+  border: .0625rem dashed var(--color-black);
+}
+body [data-slot]::before {
+  content: "[ " var(--cel-editor-slot-name, attr(data-slot)) " ]";
+  background: var(--color-primary-xlight);
+  padding-inline: .35rem;
+}
+body [data-slot]:focus::before {background: var(--color-accent-2)}
+/* Les champs simples ont leur repère en marge quand la place le permet. */
+@media (min-width: 44rem) {
+  body [data-component]:not(span) > [data-slot]:not([data-component="grid"] *, :has([data-component]:not(span))) {
+    display: flow-root;
+    padding-inline-start: 12rem;
+    &::before {
+      float: left;
+      margin: .15rem 0 0 -11.5rem;
+      max-width: 11rem;
+    }
+  }
+}

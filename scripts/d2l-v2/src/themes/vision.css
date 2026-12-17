@@ -1,0 +1,49 @@
+/* Les deux modes de lecture corrigent aussi le texte mis en forme dans D2L.
+   Seul le rendu change, y compris pour les tailles et couleurs en ligne. */
+body {
+  font: var(--lecture)/1.65 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+body [data-component]:where(:not(span)) {padding: clamp(.35rem, 1.5vw, 1rem)}
+body [data-slot]:where(:not(span[data-component] > span)) {
+  padding: clamp(.5rem, 1.5vw, 1rem);
+  margin-block: .8rem;
+}
+body :is([data-component], [data-slot])::before {
+  font: 700 var(--etiquette)/1.45 Arial, sans-serif;
+  font-size: var(--etiquette) !important;
+  padding: .2em .45em;
+  margin-bottom: .45em;
+}
+body [data-slot] :is(p, li, blockquote, pre, table, td, th, caption, small, span, a, strong, em) {
+  font-size: var(--lecture) !important;
+  line-height: 1.65 !important;
+}
+body [data-slot] :is(h1,h2,h3,h4,h5,h6) {
+  font-size: 1.3em !important;
+  line-height: 1.4 !important;
+}
+body [data-slot] :is(p, li, blockquote, pre, h1, h2, h3, h4, h5, h6, table, td, th, caption, small, span, a, strong, em) {
+  color: var(--ink) !important;
+  background-color: var(--paper) !important;
+}
+body [data-slot] :is(td,th) {border: .125rem solid var(--ink)}
+body [data-slot] pre {white-space: pre-wrap}
+body [data-slot] a {
+  text-decoration: underline .12em !important;
+  text-underline-offset: .18em;
+}
+body.mce-content-body [data-component] [data-slot]:focus,
+body.mce-content-body [data-component][data-mce-selected] {
+  outline: .25rem solid var(--focus);
+  outline-offset: -.25rem;
+}
+body.mce-content-body [data-slot]:focus::before {text-decoration: underline double}
+body [data-component="grid"] > [data-slot] {min-inline-size: 0}
+@media (width < 60rem) {
+  body [data-component="grid"] > [data-slot] {
+    float: none;
+    width: auto !important;
+    margin-inline: 0;
+  }
+}
