@@ -1,0 +1,44 @@
+# Dépendances et caches de développement
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+*.tsbuildinfo
+
+# Compilations et paquets des extensions
+dist/
+.wxt/
+.output/
+*.zip
+*.crx
+*.xpi
+
+# Profils de navigateur, captures de test et rapports
+.artifacts/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Configuration locale et clés de signature
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Fichiers locaux des éditeurs et du système
+.idea/
+**/.vscode/settings.json
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
