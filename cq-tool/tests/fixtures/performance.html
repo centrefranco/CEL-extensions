@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reproducible performance fixture</title>
+  <style>
+    body { font: 18px/1.6 system-ui; max-width: 75rem; padding: 1rem 2rem; color: #172b36; background: #f5f8fa; }
+    article { padding: .5rem 1rem; background: white; border-bottom: 1px solid #c2d3d8; }
+    article p { margin: .25rem 0; }
+    img { vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <header><h1>Reproducible performance fixture</h1><p id="fixture-summary" role="status"></p></header>
+  <main id="reference-blocks" lang="fr"></main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const size = params.get('size') === 'large' ? 'large' : 'small';
+      const count = size === 'large' ? 5000 : 100;
+      const image = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2232%22%3E%3Crect width=%2248%22 height=%2232%22 fill=%22%233d7b86%22/%3E%3C/svg%3E';
+      const host = document.getElementById('reference-blocks');
+      const fragment = document.createDocumentFragment();
+      for (let index = 0; index < count; index += 1) {
+        const article = document.createElement('article');
+        article.id = `block-${index}`;
+        article.dataset.index = String(index);
+        // Every tenth block has exactly seven results, one from each control.
+        const reportable = index % 10 === 0;
+        article.innerHTML = reportable
+          ? '<p data-part="colon">Attention:</p><p data-part="quotes">«Bonjour»</p><p data-part="percent"><span>25</span>%</p><p data-part="a">Aller <strong>à</strong> Montréal</p><p data-part="y">Il y retourne</p><img width="48" height="32">'
+          : '<p>Attention\u00a0:</p><p>«\u00a0Bonjour\u00a0»</p><p>25\u00a0%</p><p>Aller à\u00a0Montréal</p><p>Il y\u00a0retourne</p><img alt="" width="48" height="32">';
+        article.querySelector('img').src = image;
+        fragment.append(article);
+      }
+      host.append(fragment);
+      const perRule = count / 10;
+      const expectedByCheck = {
+        IMG_ALT_ABSENT: perRule,
+        FR_NBSP_COLON: perRule,
+        FR_NBSP_QUOTE_OPEN: perRule,
+        FR_NBSP_QUOTE_CLOSE: perRule,
+        FR_NBSP_PERCENT: perRule,
+        FR_NBSP_A_GRAVE: perRule,
+        FR_NBSP_Y: perRule,
+      };
+      window.performanceFixture = {
+        size, blockCount: count, expectedTotal: perRule * 7, expectedByCheck,
+        mutate(index = 1) {
+          const block = document.getElementById(`block-${index}`);
+          if (!block || index % 10 === 0) throw new Error('Choose an existing initially correct block');
+          block.querySelector('p').textContent = 'Attention:';
+        },
+      };
+      document.getElementById('fixture-summary').textContent = `${size}; ${count} blocks; ${perRule * 7} expected results (${perRule} per rule).`;
+      document.documentElement.dataset.fixtureReady = 'true';
+    })();
+  </script>
+</body>
+</html>

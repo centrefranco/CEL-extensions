@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live updates and navigation</title>
+  <style>
+    body { margin: 0; font: 18px/1.6 system-ui; color: #172b36; background: #f5f8fa; }
+    header { position: sticky; top: 0; z-index: 10; background: #153f4d; color: white; padding: 1rem 2rem; }
+    h1 { font-size: 1.2rem; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem; padding: 1rem 2rem; }
+    button { font: inherit; padding: .35rem .65rem; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #e36b09; outline-offset: 3px; }
+    main { padding: 1rem 2rem 4rem; }
+    section { padding: 1rem; margin-block: 1rem; background: white; border: 1px solid #aebfc5; }
+    #corner-target { position: absolute; top: 7rem; right: 1rem; width: 8rem; background: white; padding: .5rem; }
+    #scroll-region { height: 14rem; overflow: auto; border: 2px solid #638593; padding: 1rem; }
+    .scroll-spacer { height: 40rem; background: linear-gradient(#edf7f7, #d7e9eb); }
+    #scroll-target { width: 96px; height: 64px; }
+    .page-spacer { height: 100vh; }
+    ::highlight(site-reference) { color: #182c35; background: #e7f37e; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header><h1>Live updates and navigation</h1><span id="action-status" role="status">Ready</span></header>
+  <nav aria-label="Fixture operations">
+    <button type="button" data-action="reset">Reset to zero results</button>
+    <button type="button" data-action="add-image">Add image without alt</button>
+    <button type="button" data-action="remove-image">Remove added image</button>
+    <button type="button" data-action="edit-text">Make text reportable</button>
+    <button type="button" data-action="fix-text">Fix text separator</button>
+    <button type="button" data-action="remove-text">Remove text target</button>
+    <button type="button" data-action="add-percent">Add percent without space</button>
+    <button type="button" data-action="remove-alt">Remove existing alt</button>
+    <button type="button" data-action="restore-alt">Restore alt</button>
+    <button type="button" data-action="english">Set ancestor language to English</button>
+    <button type="button" data-action="french">Set ancestor language to French</button>
+    <button type="button" data-action="replace">Replace content in the same document</button>
+    <button type="button" data-action="burst">Mutate text for two seconds</button>
+    <button type="button" data-action="scroll-problem">Make scrolling target reportable</button>
+    <button type="button" data-action="corner-problem">Make corner target reportable</button>
+    <button type="button" data-action="toggle-visibility">Toggle hidden content</button>
+  </nav>
+  <aside id="corner-target" lang="fr">25&nbsp;%</aside>
+  <main>
+    <p>This fixture initially contains zero problems under the prototype policy. Operations are independent unless noted in README.md.</p>
+    <section id="dynamic-area" lang="fr" aria-label="Mutable content"></section>
+    <section>
+      <h2>Site highlight</h2>
+      <p id="site-highlight-text" lang="fr">Texte marqué par le site.</p>
+      <a href="#interaction-result" id="interaction-link">Test a page link</a>
+      <p id="interaction-result">Links and text selection must remain usable.</p>
+    </section>
+    <section>
+      <h2>Nested scrolling container</h2>
+      <div id="scroll-region" tabindex="0" aria-label="Scrollable fixture region">
+        <div class="scroll-spacer" aria-hidden="true"></div>
+        <img id="scroll-target" alt="" width="96" height="64">
+        <p lang="fr">Contenu situé dans le conteneur.</p>
+      </div>
+    </section>
+    <section><h2>Visibility change</h2><div id="visibility-target" hidden lang="fr">25%</div></section>
+    <section><h2>Isolated content</h2><div id="shadow-host"></div><iframe title="Frame without issues" srcdoc="<html lang='fr'><head><title>Clean frame</title></head><body><h1>Clean frame</h1><p>25&nbsp;%</p></body></html>"></iframe></section>
+    <div class="page-spacer" aria-hidden="true"></div>
+    <p lang="fr">Fin du document.</p>
+  </main>
+  <script>
+    (() => {
+      const image = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2264%22%3E%3Crect width=%2296%22 height=%2264%22 rx=%228%22 fill=%22%233d7b86%22/%3E%3C/svg%3E';
+      const area = document.getElementById('dynamic-area');
+      const status = document.getElementById('action-status');
+      const byId = id => document.getElementById(id);
+      let burstGeneration = 0;
+      let burstTimer;
+      let siteHighlight;
+
+      function stopBurst() {
+        burstGeneration += 1;
+        clearTimeout(burstTimer);
+      }
+
+      function reset() {
+        stopBurst();
+        area.lang = 'fr';
+        area.innerHTML = '<p id="dynamic-text">Aller à\u00a0Montréal</p><p id="dynamic-percent">25\u00a0%</p><img id="dynamic-image" alt="" width="96" height="64">';
+        byId('dynamic-image').src = image;
+        byId('scroll-target').alt = '';
+        byId('scroll-target').src = image;
+        byId('scroll-region').scrollTop = 0;
+        byId('corner-target').textContent = '25\u00a0%';
+        byId('visibility-target').hidden = true;
+        status.textContent = 'Reset complete; zero results expected';
+      }
+
+      const actions = {
+        reset,
+        'add-image'() {
+          if (byId('added-image')) return;
+          const img = document.createElement('img');
+          img.id = 'added-image'; img.src = image; img.width = 96; img.height = 64;
+          area.append(img);
+        },
+        'remove-image'() { byId('added-image')?.remove(); },
+        'edit-text'() { if (byId('dynamic-text')) byId('dynamic-text').textContent = 'Aller à Montréal'; },
+        'fix-text'() { if (byId('dynamic-text')) byId('dynamic-text').textContent = 'Aller à\u00a0Montréal'; },
+        'remove-text'() { byId('dynamic-text')?.remove(); },
+        'add-percent'() {
+          if (byId('added-percent')) return;
+          const p = document.createElement('p'); p.id = 'added-percent'; p.textContent = '25%'; area.append(p);
+        },
+        'remove-alt'() { byId('dynamic-image')?.removeAttribute('alt'); },
+        'restore-alt'() { byId('dynamic-image')?.setAttribute('alt', ''); },
+        english() { area.lang = 'en'; },
+        french() { area.lang = 'fr'; },
+        replace() {
+          stopBurst();
+          area.lang = 'fr';
+          area.innerHTML = '<p id="dynamic-text">Aller <strong>à</strong> Montréal</p><p id="dynamic-percent"><span>25</span>%</p><img id="dynamic-image" width="96" height="64">';
+          byId('dynamic-image').src = image;
+        },
+        burst() {
+          stopBurst();
+          const generation = burstGeneration;
+          const started = performance.now();
+          let updates = 0;
+          function tick() {
+            if (generation !== burstGeneration) return;
+            const target = byId('dynamic-text');
+            if (!target) return;
+            updates += 1;
+            target.textContent = updates % 2 ? 'Aller à Montréal' : 'Aller à\u00a0Montréal';
+            if (performance.now() - started < 2000) burstTimer = setTimeout(tick, 8);
+            else {
+              target.textContent = 'Aller à Montréal';
+              status.textContent = `Burst finished after ${updates} updates`;
+            }
+          }
+          tick();
+        },
+        'scroll-problem'() { byId('scroll-target').removeAttribute('alt'); },
+        'corner-problem'() { byId('corner-target').textContent = '25%'; },
+        'toggle-visibility'() { byId('visibility-target').hidden = !byId('visibility-target').hidden; },
+      };
+
+      document.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => {
+        const action = button.dataset.action;
+        actions[action]();
+        if (action !== 'reset') status.textContent = `Operation ${action} applied`;
+      }));
+
+      const shadow = byId('shadow-host').attachShadow({ mode: 'open' });
+      shadow.innerHTML = '<p lang="fr">25%</p>';
+      if (globalThis.CSS?.highlights && globalThis.Highlight) {
+        const range = document.createRange();
+        range.selectNodeContents(byId('site-highlight-text'));
+        siteHighlight = new Highlight(range);
+        CSS.highlights.set('site-reference', siteHighlight);
+      }
+      // Stable API for browser tests. No extension internals are used.
+      window.fixture = {
+        actions,
+        run(name) {
+          if (!(name in actions)) throw new Error(`Unknown operation ${name}`);
+          actions[name]();
+        },
+        hasSiteHighlight() { return Boolean(siteHighlight && CSS.highlights.get('site-reference') === siteHighlight); },
+      };
+      reset();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "page": "dynamic.html",
+  "status": "provisional",
+  "resetBeforeEach": "window.fixture.run(\"reset\")",
+  "offsetUnit": "UTF-16",
+  "scenarios": [
+    {
+      "id": "initial-zero",
+      "steps": [],
+      "expected": []
+    },
+    {
+      "id": "image-after-zero",
+      "steps": [
+        "add-image"
+      ],
+      "expected": [
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "#added-image"
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove-added-image",
+      "steps": [
+        "add-image",
+        "remove-image"
+      ],
+      "expected": []
+    },
+    {
+      "id": "text-modified",
+      "steps": [
+        "edit-text"
+      ],
+      "expected": [
+        {
+          "checkId": "FR_NBSP_A_GRAVE",
+          "target": {
+            "selector": "#dynamic-text",
+            "text": "Aller à Montréal",
+            "start": 7,
+            "end": 8,
+            "anchor": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "text-fixed",
+      "steps": [
+        "edit-text",
+        "fix-text"
+      ],
+      "expected": []
+    },
+    {
+      "id": "target-removed",
+      "steps": [
+        "edit-text",
+        "remove-text"
+      ],
+      "expected": []
+    },
+    {
+      "id": "percent-added",
+      "steps": [
+        "add-percent"
+      ],
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "#added-percent",
+            "text": "25%",
+            "start": 2,
+            "end": 2,
+            "anchor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "alt-removed",
+      "steps": [
+        "remove-alt"
+      ],
+      "expected": [
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "#dynamic-image"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alt-restored",
+      "steps": [
+        "remove-alt",
+        "restore-alt"
+      ],
+      "expected": []
+    },
+    {
+      "id": "ancestor-language-excludes-text",
+      "steps": [
+        "edit-text",
+        "english"
+      ],
+      "expected": []
+    },
+    {
+      "id": "ancestor-language-restores-text",
+      "steps": [
+        "edit-text",
+        "english",
+        "french"
+      ],
+      "expected": [
+        {
+          "checkId": "FR_NBSP_A_GRAVE",
+          "target": {
+            "selector": "#dynamic-text",
+            "text": "Aller à Montréal",
+            "start": 7,
+            "end": 8,
+            "anchor": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "images-ignore-language",
+      "steps": [
+        "remove-alt",
+        "english"
+      ],
+      "expected": [
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "#dynamic-image"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-document-replacement",
+      "steps": [
+        "replace"
+      ],
+      "expected": [
+        {
+          "checkId": "FR_NBSP_A_GRAVE",
+          "target": {
+            "selector": "#dynamic-text",
+            "text": "Aller à Montréal",
+            "start": 7,
+            "end": 8,
+            "anchor": 6
+          }
+        },
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "#dynamic-percent",
+            "text": "25%",
+            "start": 2,
+            "end": 2,
+            "anchor": 2
+          }
+        },
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "#dynamic-image"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nested-scroller",
+      "steps": [
+        "scroll-problem"
+      ],
+      "expected": [
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "#scroll-target"
+          }
+        }
+      ]
+    },
+    {
+      "id": "panel-overlap",
+      "steps": [
+        "corner-problem"
+      ],
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "#corner-target",
+            "text": "25%",
+            "start": 2,
+            "end": 2,
+            "anchor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "content-revealed",
+      "steps": [
+        "toggle-visibility"
+      ],
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "#visibility-target",
+            "text": "25%",
+            "start": 2,
+            "end": 2,
+            "anchor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "content-hidden-again",
+      "steps": [
+        "toggle-visibility",
+        "toggle-visibility"
+      ],
+      "expected": []
+    },
+    {
+      "id": "continuous-mutations",
+      "steps": [
+        "burst"
+      ],
+      "waitForStatus": "Burst finished",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_A_GRAVE",
+          "target": {
+            "selector": "#dynamic-text",
+            "text": "Aller à Montréal",
+            "start": 7,
+            "end": 8,
+            "anchor": 6
+          }
+        }
+      ]
+    }
+  ]
+}

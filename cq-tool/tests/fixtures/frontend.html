@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Front-end reference</title><meta name="robots" content="noindex,follow">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; padding:30px; background:#f1f5f8; color:#203a4d; font:16px/1.5 system-ui,sans-serif; }
+  main { max-width:740px; }
+  h1 { margin:0 0 8px; font-size:28px; }
+  section { background:white; padding:16px 20px; border:1px solid #cbd8e1; border-radius:10px; margin:18px 0; }
+  h2,h3 { margin:8px 0; }
+  a,button { margin-right:12px; }
+  a { display:inline-block; min-width:24px; min-height:24px; }
+  button { min-width:30px; min-height:28px; }
+  .generated-name::before { content:'Generated action'; }
+  input { margin:8px; min-height:24px; }
+  .images { display:flex; flex-wrap:wrap; gap:16px; align-items:start; }
+  #large { width:200px; height:100px; } #unreserved { width:160px; }
+  #wide { width:calc(100vw + 100px); padding:12px; background:#e0d9f0; }
+  iframe { width:100%; height:340px; border:1px solid #93a6b6; }
+</style></head>
+<body><main>
+<h1>Front-end reference</h1><p>Local checks and contextual review findings.</p>
+<section><h3>Heading level to review</h3><h2 id="empty-heading"></h2>
+<a id="bad-anchor" href="#missing-target">Missing target</a><a href="">Provisional link</a><a href="#">Top</a><a href="javascript:void(0)">Script action</a>
+<a id="empty-link" href="/frontend.html"><span aria-hidden="true">→</span></a>
+<button id="unnamed-button"></button><button aria-describedby="missing-help">Named action</button><button class="generated-name"></button>
+<p id="repeat">First repeated identifier</p><p id="repeat">Second repeated identifier</p>
+</section>
+<section><h2 id="map-target">Map destination</h2>
+<label for="missing-field">Unbound label</label><input id="unlabelled">
+<input id="placeholder" placeholder="Name">
+<label for="invalid-field">Email</label><input id="invalid-field" aria-invalid="true">
+<label for="private-field">Private value</label><input id="private-field" value="SECRET_QA_VALUE">
+<p id="provisional">Lorem ipsum &lt;script&gt;alert(1)&lt;/script&gt;</p>
+<a href="http://localhost:4173/development-destination">Development URL</a>
+</section>
+<section><h2>Images</h2><div class="images">
+<img id="broken" src="missing-image.png" alt="Broken reference image" width="120" height="80">
+<img id="large" alt="Large reference image" width="2400" height="1200">
+<img id="unreserved" alt="Image without sizing hints">
+</div></section>
+<div id="wide">Horizontal overflow reference</div>
+<div id="frame-holder"></div>
+</main>
+<script>
+  const scene = (width, height) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#a8ccd8"/><path d="M0 ${height} ${width/2} 0 ${width} ${height}" fill="#54786f"/></svg>`)}`;
+  document.getElementById('large').src = scene(2400,1200);
+  document.getElementById('unreserved').src = scene(160,80);
+  if (new URLSearchParams(location.search).has('frame')) {
+    document.title = 'Front-end cadre'; document.getElementById('frame-holder').remove();
+  } else {
+    const frame = document.createElement('iframe'); frame.id = 'frontend-frame'; frame.title = 'Front-end cross-origin reference';
+    frame.src = 'http://localhost:4173/frontend.html?frame'; document.getElementById('frame-holder').append(frame);
+  }
+</script>
+</body></html>

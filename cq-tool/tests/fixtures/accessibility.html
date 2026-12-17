@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>Accessibility controls</title>
+  <meta name="viewport" content="width=device-width, maximum-scale=1">
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:36px; color:#172b38; background:#fff; font:16px/1.5 system-ui,sans-serif; }
+    main { max-width:680px; }
+    h1 { font-size:28px; } h2 { font-size:22px; }
+    section { padding:14px 18px; border:1px solid #bdcbd5; margin:20px 0; border-radius:6px; }
+    button { min-height:32px; padding:4px 10px; border:1px solid #174b73; color:#172b38; background:#fff; font:16px system-ui,sans-serif; }
+    #custom { display:inline-block; padding:6px 10px; border:1px solid #174b73; }
+    #low { color:#aaa; background:#fff; }
+    #complex { color:#172b38; background:linear-gradient(90deg,#fff,#ddd); }
+    #large-pass { font-size:24px; color:#888; background:#fff; }
+    #small { display:flex; gap:80px; }
+    #small button { width:20px; height:20px; min-height:0; padding:0; font-size:12px; }
+    table { border-collapse:collapse; } td,th { padding:6px 12px; border:1px solid #bdcbd5; }
+    iframe { display:block; width:100%; height:180px; border:1px solid #bdcbd5; margin:24px 0; }
+    #cross { height:340px; }
+  </style>
+</head>
+<body><main>
+  <h1>Accessibility controls</h1>
+  <section><h2>Keyboard</h2>
+    <button id="positive" tabindex="2">First in tab order</button>
+    <button id="natural">Natural tab order</button>
+    <div id="custom" role="button">Custom control</div>
+    <div aria-hidden="true"><button id="hidden-focus">Hidden from assistive technology</button></div>
+    <div inert><button id="inert">Inert control</button></div>
+  </section>
+  <section><h2>Contrast</h2>
+    <p id="low">Text with insufficient contrast</p>
+    <p id="complex">Text on a gradient to review</p>
+    <p id="large-pass">Large text with sufficient contrast</p>
+  </section>
+  <section><h2>Target dimensions</h2><div id="small"><button id="small-one" aria-label="Previous">‹</button><button id="small-two" aria-label="Next">›</button></div></section>
+  <section><h2>Tables</h2><table id="bad-table"><tr><td>Item</td><td>Price</td></tr><tr><td>One</td><td>10</td></tr></table></section>
+  <iframe id="unnamed" srcdoc="<!doctype html><html lang='en'><head><title>Clean frame</title></head><body><h1>Clean frame</h1></body></html>"></iframe>
+  <div id="frame-holder"></div>
+</main>
+<script>
+  if (!new URLSearchParams(location.search).has('frame')) {
+    const frame = document.createElement('iframe'); frame.id = 'cross'; frame.title = 'Accessibility in another origin';
+    frame.src = 'http://localhost:4173/accessibility.html?frame'; document.getElementById('frame-holder').append(frame);
+  }
+</script>
+</body></html>

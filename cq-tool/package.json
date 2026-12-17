@@ -1,0 +1,36 @@
+{
+  "name": "verification-pages-web",
+  "description": "Vérification locale front-end, des images, des listes et de la typographie française des pages Web.",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "wxt --mv3",
+    "dev:firefox": "wxt -b firefox --mv3",
+    "dev:edge": "wxt -b edge --mv3",
+    "prepare": "wxt prepare",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "build": "npm run build:chrome && npm run build:firefox && npm run build:edge",
+    "build:chrome": "wxt build --mv3",
+    "build:firefox": "wxt build -b firefox --mv3",
+    "build:edge": "wxt build -b edge --mv3",
+    "zip:all": "wxt zip --mv3 && wxt zip -b firefox --mv3 && wxt zip -b edge --mv3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/node": "^22.19.0",
+    "happy-dom": "21.0.4",
+    "typescript": "5.9.3",
+    "vitest": "5.1.1",
+    "wxt": "0.21.5"
+  },
+  "dependencies": {
+    "dom-accessibility-api": "0.7.1"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "page": "fallback.html",
+  "usedLanguageFallback": true,
+  "expected": [
+    {
+      "checkId": "FR_NBSP_PERCENT",
+      "target": {
+        "selector": "[data-case=\"no-language-percent\"]",
+        "text": "25 %",
+        "start": 2,
+        "end": 3,
+        "anchor": 3
+      }
+    }
+  ],
+  "notice": "Français appliqué par défaut aux passages sans langue déclarée"
+}

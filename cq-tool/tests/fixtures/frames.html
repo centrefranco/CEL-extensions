@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Page avec iframes</title>
+<style>body { font: 18px/1.5 sans-serif; } iframe { display:block; width:600px; height:220px; margin:20px 0; border:2px solid #486; } .frames { margin-top:700px; }</style>
+</head>
+<body>
+<h1>Vérification des iframes</h1><p id="main-percent">25%</p>
+<section class="frames">
+  <iframe id="same" title="Même site" src="frames-child.html?name=Same"></iframe>
+  <iframe id="cross" title="Autre site" src="http://localhost:4173/frames-child.html?name=Cross"></iframe>
+  <iframe id="inline" title="Contenu inline" srcdoc="<!doctype html><html lang='fr'><head><title>Inline</title></head><body><h1>Inline</h1><p>25%</p><img width='50' height='40' style='width:50px;height:40px' src='data:image/svg+xml,%3Csvg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;50&quot; height=&quot;40&quot;/%3E'></body></html>"></iframe>
+  <iframe id="outer" title="Cadre parent" src="frames-outer.html"></iframe>
+</section>
+</body>
+</html>

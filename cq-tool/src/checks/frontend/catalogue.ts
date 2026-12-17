@@ -1,0 +1,37 @@
+import type { CheckId, CheckFamily, CheckMetadata } from '../../core/types';
+import { CQ_CHECKS } from './cq';
+
+const rule = (id: CheckId, family: CheckFamily, label: string): CheckMetadata => ({ id, family, label, custom: false, target: 'inspection' });
+export const FRONTEND_CHECKS: readonly CheckMetadata[] = [
+  ...CQ_CHECKS,
+  rule('KEYBOARD_TABINDEX_POSITIVE', 'accessibility', 'tabindex positif'),
+  rule('KEYBOARD_CONTROL_UNREACHABLE', 'accessibility', 'Contrôle personnalisé hors tabulation'),
+  rule('ARIA_HIDDEN_FOCUS', 'accessibility', 'Élément tabulable sous aria-hidden'),
+  rule('TARGET_SIZE', 'accessibility', 'Cible de moins de 24 px'),
+  rule('TEXT_CONTRAST', 'accessibility', 'Contraste du texte insuffisant'),
+  rule('TEXT_CONTRAST_REVIEW', 'accessibility', 'Contraste sur fond complexe'),
+  rule('IFRAME_NAME_MISSING', 'accessibility', 'Iframe sans nom accessible'),
+  rule('TABLE_HEADERS', 'accessibility', 'En-têtes de tableau à examiner'),
+  rule('PAGE_ZOOM_RESTRICTED', 'publication', 'Restriction de zoom'),
+  rule('LINK_ANCHOR_MISSING', 'links', 'Ancre interne sans cible'),
+  rule('LINK_PLACEHOLDER', 'links', 'Lien à destination vide'),
+  rule('LINK_NAME_MISSING', 'links', 'Lien sans nom accessible'),
+  rule('BUTTON_NAME_MISSING', 'links', 'Bouton sans nom accessible'),
+  rule('REFERENCE_MISSING', 'references', 'Référence vers un identifiant absent'),
+  rule('LABEL_INVALID', 'forms', 'Étiquette sans champ associé'),
+  rule('HEADING_EMPTY', 'headings', 'Titre de section vide'),
+  rule('HEADING_H1_MISSING', 'headings', 'Aucun h1 visible'),
+  rule('HEADING_LEVEL_SKIP', 'headings', 'Saut de niveau de titre'),
+  rule('FIELD_NAME_MISSING', 'forms', 'Champ sans nom accessible'),
+  rule('FIELD_PLACEHOLDER_ONLY', 'forms', 'Champ identifié uniquement par son placeholder'),
+  rule('FIELD_ERROR_UNASSOCIATED', 'forms', 'Champ invalide sans message associé'),
+  rule('RESPONSIVE_OVERFLOW', 'responsive', 'Débordement horizontal'),
+  rule('IMG_BROKEN', 'images', 'Image en erreur ou sans source'),
+  rule('IMG_OVERSIZED', 'images', 'Image surdimensionnée'),
+  rule('CONTENT_PLACEHOLDER', 'content', 'Texte provisoire'),
+  rule('LINK_DEVELOPMENT', 'content', 'Lien vers un environnement de développement'),
+  rule('PAGE_TITLE_MISSING', 'publication', 'Titre de page absent ou vide'),
+  rule('PAGE_LANG_MISSING', 'publication', 'Attribut lang absent sur html'),
+  rule('PAGE_LANG_INVALID', 'publication', 'Langue du document vide ou mal formée'),
+  rule('PAGE_NOINDEX', 'publication', 'Directive noindex'),
+];

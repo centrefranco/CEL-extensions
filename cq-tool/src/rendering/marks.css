@@ -1,0 +1,78 @@
+:host { pointer-events: none; }
+.mark {
+  --accent: #b66a00;
+  position: fixed;
+  box-sizing: border-box;
+  border: 3px solid var(--accent);
+  border-radius: 4px;
+  background: #efb65326;
+  box-shadow: 0 0 0 2px white, inset 0 0 0 1px #ffffffb3;
+  pointer-events: none;
+}
+.mark.error {
+  --accent: #d12f25;
+  border-width: 3px;
+  background: #e23b301a;
+  box-shadow: 0 0 0 2px white, inset 0 0 0 1px #ffffffb3;
+}
+.mark.structure { --accent: #806390; background: #8063901a; }
+.mark.selected {
+  --accent: #00776a;
+  border-width: 3px;
+  background: #00776a14;
+  box-shadow: 0 0 0 2px white, 0 0 0 5px #00776a40;
+}
+.mark.text {
+  border: 0;
+  border-bottom: 3px solid var(--accent);
+  border-radius: 0;
+  background: #efb6534d;
+  box-shadow: none;
+}
+.mark.text.selected { background: #48c7a94d; border-bottom-style: solid; }
+.list-label {
+  position: absolute;
+  inset: 0 0 auto auto;
+  padding: 1px 5px;
+  border-radius: 0 3px 0 4px;
+  background: var(--accent);
+  color: white;
+  font: 600 11px/1.5 system-ui, sans-serif;
+}
+.tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 2147483647;
+  color-scheme: light;
+  box-sizing: border-box;
+  width: min(292px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px;
+  border: 1px solid #b8ccc5;
+  border-radius: 9px;
+  background: #fff;
+  color: #172e30;
+  box-shadow: 0 5px 18px #102f3226, 0 1px 3px #102f321a;
+  font: 13px/1.45 system-ui, sans-serif;
+  text-align: left;
+  direction: ltr;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+.tip section + section { border-top: 1px solid #dce5e1; margin-top: 9px; padding-top: 9px; }
+.tip small { display: block; color: #815612; font-size: 11px; font-weight: 650; }
+.tip small::before {
+  content: ''; display: inline-block; width: 6px; height: 6px;
+  margin: 0 6px 1px 1px; background: currentColor; transform: rotate(45deg);
+}
+.tip small.error { color: #983a30; }
+.tip small.error::before { border-radius: 50%; }
+.tip strong { display: block; margin: 3px 0; font-size: 14px; line-height: 1.3; }
+.tip p { margin: 0; color: #445b58; }
+@media (forced-colors: active) {
+  .mark { border-color: CanvasText; }
+  .mark.selected { border-color: Highlight; }
+}

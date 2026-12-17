@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr-CA">
+<head><meta charset="utf-8"><title>Conventions CQ</title>
+<style>
+  body { margin: 24px; font: 16px/1.5 system-ui; color: #172b38; background: white; }
+  main { max-width: 700px; } h1 { font-size: 26px; } h2 { font-size: 22px; }
+  section { margin-block: 24px; padding: 12px; border: 1px solid #718899; }
+  .tiny { font-size: 10px; } button { min-height: 28px; padding: 4px 12px; }
+  iframe { width: 100%; height: 180px; } #cq-cross { height: 400px; }
+  img { width: 80px; height: 40px; }
+</style></head>
+<body><main>
+  <h1>Conventions CQ</h1><h1>Autre titre principal</h1>
+  <section><h2>Styles et sauts</h2>
+    <p id="inline" style="color:#172b38">Style local</p><span style="white-space:nowrap">Texte insécable</span>
+    <p id="breaks"><span><br></span>Une phrase<br></p>
+    <ul><li><br>Un élément<br></li></ul>
+    <p>Deux listes à puces</p><ul id="ul-one"><li>Liste A</li></ul><!-- espace --><ul><li>Liste B</li></ul>
+    <p>Deux listes numérotées</p>
+    <ol id="ol-one"><li>Étape A</li></ol><ol><li>Étape B</li></ol>
+    <p>Listes mixtes acceptées</p><ul><li>Une puce</li></ul><ol><li>Un numéro</li></ol>
+  </section>
+  <section><h2>Images et texte</h2><img id="long" alt=""><img id="decorative" alt="Décoratif">
+    <div class="tiny"><p id="tiny">Une note trop petite</p></div>
+    <p id="apostrophe">L'élève</p><p lang="en">It's fine</p>
+    <p id="dollar">25 $</p><p id="dash">Chapitre – introduction</p>
+    <a id="blank" href="https://example.org" target="_blank">Une ressource</a>
+  </section>
+  <section><h2>Médias</h2>
+    <div class="fullimg-v2CelMed"><img id="fullimage-a" alt="Une carte"><button id="fullscreen" data-target="#fullimage-wrong">Plein écran</button></div>
+    <div class="mediaImg-v2CelMed"><img id="image-a" alt="Une photo"><button data-target="#image-wrong">Plein écran</button></div>
+    <div class="storyline-v2CelMed"><iframe id="storyline-a" title="Activité" srcdoc="<!doctype html><html lang='fr'><head><title>Activité</title></head><body><h1>Activité</h1></body></html>"></iframe><button data-target="#storyline-wrong">Plein écran</button></div>
+    <div class="d2l-element"><div class="d2l-tab-text-container">Onglet<span class="mce-nbsp-wrap">&nbsp;</span></div></div>
+  </section>
+  <div id="frame-holder"></div>
+</main>
+<script>
+  const image = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"><rect width="80" height="40" fill="#54786f"/></svg>');
+  document.querySelectorAll('img').forEach(element => element.src = image);
+  document.getElementById('long').alt = 'é'.repeat(241);
+  if (new URLSearchParams(location.search).has('frame')) {
+    document.title = 'Conventions CQ cadre'; document.getElementById('frame-holder').remove();
+  } else {
+    const frame = document.createElement('iframe'); frame.id = 'cq-cross'; frame.title = 'Conventions CQ autre origine';
+    frame.src = 'http://localhost:4173/cq.html?frame'; document.getElementById('frame-holder').append(frame);
+  }
+</script></body></html>

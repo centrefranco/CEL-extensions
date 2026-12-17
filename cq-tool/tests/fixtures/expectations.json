@@ -1,0 +1,788 @@
+{
+  "schemaVersion": 1,
+  "page": "cases.html",
+  "offsetUnit": "UTF-16",
+  "selectorScope": "document",
+  "totals": {
+    "all": 37,
+    "byCheck": {
+      "IMG_ALT_ABSENT": 6,
+      "FR_NBSP_COLON": 12,
+      "FR_NBSP_QUOTE_OPEN": 2,
+      "FR_NBSP_QUOTE_CLOSE": 3,
+      "FR_NBSP_PERCENT": 8,
+      "FR_NBSP_A_GRAVE": 5,
+      "FR_NBSP_Y": 1,
+      "STRUCT_CONSECUTIVE_UL": 0
+    },
+    "confirmed": {
+      "IMG_ALT_ABSENT": 3,
+      "FR_NBSP_COLON": 5,
+      "FR_NBSP_QUOTE_OPEN": 2,
+      "FR_NBSP_QUOTE_CLOSE": 3,
+      "FR_NBSP_PERCENT": 5,
+      "FR_NBSP_A_GRAVE": 2,
+      "FR_NBSP_Y": 1,
+      "STRUCT_CONSECUTIVE_UL": 0
+    },
+    "provisional": {
+      "IMG_ALT_ABSENT": 3,
+      "FR_NBSP_COLON": 7,
+      "FR_NBSP_QUOTE_OPEN": 0,
+      "FR_NBSP_QUOTE_CLOSE": 0,
+      "FR_NBSP_PERCENT": 3,
+      "FR_NBSP_A_GRAVE": 3,
+      "FR_NBSP_Y": 0,
+      "STRUCT_CONSECUTIVE_UL": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "colon-none",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"colon-none\"] p",
+            "text": "Attention:",
+            "start": 9,
+            "end": 9,
+            "anchor": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "colon-space",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"colon-space\"] p",
+            "text": "Attention :",
+            "start": 9,
+            "end": 10,
+            "anchor": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "colon-nbsp",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "quotes-none",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_QUOTE_OPEN",
+          "target": {
+            "selector": "[data-case=\"quotes-none\"] p",
+            "text": "«Bonjour»",
+            "start": 1,
+            "end": 1,
+            "anchor": 0
+          }
+        },
+        {
+          "checkId": "FR_NBSP_QUOTE_CLOSE",
+          "target": {
+            "selector": "[data-case=\"quotes-none\"] p",
+            "text": "«Bonjour»",
+            "start": 8,
+            "end": 8,
+            "anchor": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "quotes-spaces",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_QUOTE_OPEN",
+          "target": {
+            "selector": "[data-case=\"quotes-spaces\"] p",
+            "text": "« Bonjour »",
+            "start": 1,
+            "end": 2,
+            "anchor": 0
+          }
+        },
+        {
+          "checkId": "FR_NBSP_QUOTE_CLOSE",
+          "target": {
+            "selector": "[data-case=\"quotes-spaces\"] p",
+            "text": "« Bonjour »",
+            "start": 9,
+            "end": 10,
+            "anchor": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "quotes-nbsp",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "quotes-one-space",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_QUOTE_CLOSE",
+          "target": {
+            "selector": "[data-case=\"quotes-one-space\"] p",
+            "text": "« Bonjour »",
+            "start": 9,
+            "end": 10,
+            "anchor": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "percent-none",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "[data-case=\"percent-none\"] p",
+            "text": "25%",
+            "start": 2,
+            "end": 2,
+            "anchor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "percent-space",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "[data-case=\"percent-space\"] p",
+            "text": "25 %",
+            "start": 2,
+            "end": 3,
+            "anchor": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "percent-decimal",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "[data-case=\"percent-decimal\"] p",
+            "text": "7,5 %",
+            "start": 3,
+            "end": 4,
+            "anchor": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "percent-nbsp",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "a-space",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_A_GRAVE",
+          "target": {
+            "selector": "[data-case=\"a-space\"] p",
+            "text": "Aller à Montréal",
+            "start": 7,
+            "end": 8,
+            "anchor": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-nbsp",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "y-space",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_Y",
+          "target": {
+            "selector": "[data-case=\"y-space\"] p",
+            "text": "Il y retourne",
+            "start": 4,
+            "end": 5,
+            "anchor": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "y-nbsp",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "y-apostrophe-curly",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "y-apostrophe-straight",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "word-boundaries",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "a-end",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "y-end",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "img-absent",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "[data-case=\"img-absent\"] img"
+          }
+        }
+      ]
+    },
+    {
+      "id": "img-text",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "img-empty",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "img-title",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "[data-case=\"img-title\"] img"
+          }
+        }
+      ]
+    },
+    {
+      "id": "img-aria",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "[data-case=\"img-aria\"] img"
+          }
+        }
+      ]
+    },
+    {
+      "id": "picture-absent",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "[data-case=\"picture-absent\"] img"
+          }
+        }
+      ],
+      "note": "The img in picture is covered; picture and source are not separate results."
+    },
+    {
+      "id": "other-images",
+      "status": "provisional",
+      "expected": [],
+      "note": "The first image rule covers img elements only."
+    },
+    {
+      "id": "img-zero-dimensions",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "[data-case=\"img-zero-dimensions\"] img"
+          }
+        }
+      ],
+      "note": "No dimensions does not exempt an otherwise covered img from the alt-presence check."
+    },
+    {
+      "id": "img-english",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "IMG_ALT_ABSENT",
+          "target": {
+            "selector": "[data-case=\"img-english\"] img"
+          }
+        }
+      ],
+      "note": "The image check is independent of language."
+    },
+    {
+      "id": "a-inline",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_A_GRAVE",
+          "target": {
+            "selector": "[data-case=\"a-inline\"] p",
+            "text": "Aller à Montréal",
+            "start": 7,
+            "end": 8,
+            "anchor": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "percent-inline",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "[data-case=\"percent-inline\"] p",
+            "text": "25%",
+            "start": 2,
+            "end": 2,
+            "anchor": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "colon-inline",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"colon-inline\"] p",
+            "text": "Voici le résultat attendu:",
+            "start": 25,
+            "end": 25,
+            "anchor": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "utf16-percent",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "[data-case=\"utf16-percent\"] p",
+            "text": "🎉 25%",
+            "start": 5,
+            "end": 5,
+            "anchor": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "independent-paragraphs",
+      "status": "provisional",
+      "expected": [],
+      "note": "Do not join independent paragraphs."
+    },
+    {
+      "id": "explicit-break",
+      "status": "provisional",
+      "expected": [],
+      "note": "br is a hard context boundary."
+    },
+    {
+      "id": "table-cells",
+      "status": "provisional",
+      "expected": [],
+      "note": "Do not join table cells."
+    },
+    {
+      "id": "excluded-boundary",
+      "status": "provisional",
+      "expected": [],
+      "note": "An excluded inline region interrupts context."
+    },
+    {
+      "id": "language-boundary",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_A_GRAVE",
+          "target": {
+            "selector": "[data-case=\"language-boundary\"] p",
+            "text": "Voyage à New York",
+            "start": 8,
+            "end": 9,
+            "anchor": 7
+          }
+        }
+      ],
+      "note": "Use the adjacent English word as context without applying French rules inside it."
+    },
+    {
+      "id": "french-sign-after-english",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"french-sign-after-english\"] p",
+            "text": "English text:",
+            "start": 12,
+            "end": 12,
+            "anchor": 12
+          }
+        }
+      ],
+      "note": "The punctuation anchor is French even though the preceding words are English."
+    },
+    {
+      "id": "foreign-in-french",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "french-in-english",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"french-in-english\"] p",
+            "text": "Attention :",
+            "start": 9,
+            "end": 10,
+            "anchor": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "status": "confirmed",
+      "expected": []
+    },
+    {
+      "id": "regional-french",
+      "status": "confirmed",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"regional-french\"] p",
+            "text": "Attention :",
+            "start": 9,
+            "end": 10,
+            "anchor": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "uppercase-lang",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"uppercase-lang\"] p",
+            "text": "Attention :",
+            "start": 9,
+            "end": 10,
+            "anchor": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty-lang",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"empty-lang\"] p",
+            "text": "Attention :",
+            "start": 9,
+            "end": 10,
+            "anchor": 10
+          }
+        }
+      ],
+      "note": "Prototype hypothesis: empty lang resets inherited language and uses the French fallback."
+    },
+    {
+      "id": "invalid-lang",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"invalid-lang\"] p",
+            "text": "Attention :",
+            "start": 9,
+            "end": 10,
+            "anchor": 10
+          }
+        }
+      ],
+      "note": "Prototype hypothesis: invalid language uses the French fallback."
+    },
+    {
+      "id": "percent-nnbsp",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "a-nnbsp",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "quotes-nnbsp",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "percent-many-spaces",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "[data-case=\"percent-many-spaces\"] p",
+            "text": "25  %",
+            "start": 2,
+            "end": 4,
+            "anchor": 4
+          }
+        }
+      ],
+      "note": "One result covers the entire source separator; an ordinary space mixed with NBSP remains reportable."
+    },
+    {
+      "id": "percent-mixed-spaces",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "[data-case=\"percent-mixed-spaces\"] p",
+            "text": "25  %",
+            "start": 2,
+            "end": 4,
+            "anchor": 4
+          }
+        }
+      ],
+      "note": "One result covers the entire source separator; an ordinary space mixed with NBSP remains reportable."
+    },
+    {
+      "id": "a-newline",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_A_GRAVE",
+          "target": {
+            "selector": "[data-case=\"a-newline\"] p",
+            "text": "Aller à\nMontréal",
+            "start": 7,
+            "end": 8,
+            "anchor": 6
+          }
+        }
+      ],
+      "note": "One result covers the entire source separator; an ordinary space mixed with NBSP remains reportable."
+    },
+    {
+      "id": "a-tab",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_A_GRAVE",
+          "target": {
+            "selector": "[data-case=\"a-tab\"] p",
+            "text": "Aller à\tMontréal",
+            "start": 7,
+            "end": 8,
+            "anchor": 6
+          }
+        }
+      ],
+      "note": "One result covers the entire source separator; an ordinary space mixed with NBSP remains reportable."
+    },
+    {
+      "id": "css-nowrap",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_PERCENT",
+          "target": {
+            "selector": "[data-case=\"css-nowrap\"] p",
+            "text": "25 %",
+            "start": 2,
+            "end": 3,
+            "anchor": 3
+          }
+        }
+      ],
+      "note": "The rule checks characters, even if CSS currently prevents wrapping."
+    },
+    {
+      "id": "attached-words",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "attached-y",
+      "status": "provisional",
+      "expected": [],
+      "note": "Prototype excludes apostrophe and hyphen attached y forms."
+    },
+    {
+      "id": "uppercase-words",
+      "status": "provisional",
+      "expected": [],
+      "note": "Prototype only handles the confirmed lowercase isolated words."
+    },
+    {
+      "id": "ascii-quotes",
+      "status": "provisional",
+      "expected": [],
+      "note": "ASCII angle pairs are outside the French guillemet rules."
+    },
+    {
+      "id": "technical-tokens",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "code-pre",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "form-fields",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "editable",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "hidden-attribute",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "display-none",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "visibility-hidden",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "aria-hidden-visible",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"aria-hidden-visible\"] p",
+            "text": "Attention:",
+            "start": 9,
+            "end": 9,
+            "anchor": 9
+          }
+        }
+      ],
+      "note": "aria-hidden alone does not imply visually hidden content."
+    },
+    {
+      "id": "closed-details",
+      "status": "provisional",
+      "expected": []
+    },
+    {
+      "id": "visible-summary",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"visible-summary\"] summary",
+            "text": "Attention:",
+            "start": 9,
+            "end": 9,
+            "anchor": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-details",
+      "status": "provisional",
+      "expected": [
+        {
+          "checkId": "FR_NBSP_COLON",
+          "target": {
+            "selector": "[data-case=\"open-details\"] p",
+            "text": "Attention:",
+            "start": 9,
+            "end": 9,
+            "anchor": 9
+          }
+        }
+      ]
+    }
+  ]
+}

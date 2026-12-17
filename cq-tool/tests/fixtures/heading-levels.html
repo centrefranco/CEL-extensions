@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heading levels</title>
+  <style>
+    body { margin:40px; color:#172b38; background:#f2f6fa; font:16px/1.5 system-ui,sans-serif; }
+    main { max-width:680px; padding:20px 35px; background:white; border:1px solid #bdcbd5; border-radius:8px; }
+    h1,h2,h3,h4,h5,h6 { margin:18px 0; }
+    h5,h6 { font-size:16px; }
+    #scroll { overflow:auto; height:130px; border:1px solid; margin-top:30px; }
+    #scroll h2 { margin-top:180px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1><a href="#second">Heading one</a></h1>
+    <h2 id="second">Heading two</h2>
+    <h3>Heading three</h3>
+    <h4>Heading four</h4>
+    <h5>Heading five</h5>
+    <h6>Heading six</h6>
+    <h2 hidden>Hidden heading</h2>
+    <p>The badges show HTML levels, regardless of font size.</p>
+  </main>
+  <div id="scroll"><h2>Scrollable heading</h2><p>End of scroll area.</p></div>
+</body>
+</html>
